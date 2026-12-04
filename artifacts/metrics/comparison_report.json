@@ -1,0 +1,1059 @@
+{
+  "data_audit": {
+    "raw_true_rows": 21417,
+    "raw_fake_rows": 23481,
+    "raw_total_rows": 44898,
+    "empty_or_whitespace_removed": 631,
+    "exact_duplicates_removed": 5614,
+    "cross_label_conflicts_removed": 0,
+    "final_clean_rows": 38653,
+    "final_real_rows": 21194,
+    "final_fake_rows": 17459,
+    "reuters_tag_rate_real": 0.9921,
+    "reuters_tag_rate_fake": 0.0004,
+    "avg_word_count_real": 394.86,
+    "avg_word_count_fake": 439.52
+  },
+  "split": {
+    "train_rows": 30922,
+    "test_rows": 7731,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "random_state": 42
+  },
+  "benchmarks": [
+    {
+      "regime": "standard",
+      "model": "Logistic Regression",
+      "accuracy": 0.99508,
+      "precision_fake": 0.99598,
+      "recall_fake": 0.99313,
+      "f1_fake": 0.99455,
+      "f1_macro": 0.99504,
+      "roc_auc": 0.99971,
+      "pr_auc": 0.99965,
+      "log_loss": 0.02721,
+      "brier_score": 0.00504,
+      "cv_f1_mean": 0.99402,
+      "cv_f1_std": 0.00108,
+      "train_time_sec": 28.629,
+      "infer_ms_per_1k": 424.96,
+      "tn": 4225,
+      "fp": 14,
+      "fn": 24,
+      "tp": 3468,
+      "best_params": {
+        "C": 10.0,
+        "penalty": "l2"
+      }
+    },
+    {
+      "regime": "standard",
+      "model": "Multinomial Naive Bayes",
+      "accuracy": 0.96663,
+      "precision_fake": 0.96095,
+      "recall_fake": 0.96535,
+      "f1_fake": 0.96314,
+      "f1_macro": 0.96633,
+      "roc_auc": 0.99424,
+      "pr_auc": 0.99343,
+      "log_loss": 0.10597,
+      "brier_score": 0.02613,
+      "cv_f1_mean": 0.9658,
+      "cv_f1_std": 0.00216,
+      "train_time_sec": 19.474,
+      "infer_ms_per_1k": 435.13,
+      "tn": 4102,
+      "fp": 137,
+      "fn": 121,
+      "tp": 3371,
+      "best_params": {
+        "alpha": 0.01,
+        "fit_prior": true
+      }
+    },
+    {
+      "regime": "standard",
+      "model": "Linear SVM Calibrated",
+      "accuracy": 0.99664,
+      "precision_fake": 0.99599,
+      "recall_fake": 0.99656,
+      "f1_fake": 0.99628,
+      "f1_macro": 0.99661,
+      "roc_auc": 0.99984,
+      "pr_auc": 0.99981,
+      "log_loss": 0.01154,
+      "brier_score": 0.00279,
+      "cv_f1_mean": 0.99634,
+      "cv_f1_std": 0.00111,
+      "train_time_sec": 29.189,
+      "infer_ms_per_1k": 429.04,
+      "tn": 4225,
+      "fp": 14,
+      "fn": 12,
+      "tp": 3480,
+      "best_params": {
+        "estimator__C": 4.0
+      }
+    },
+    {
+      "regime": "debiased",
+      "model": "Logistic Regression",
+      "accuracy": 0.98991,
+      "precision_fake": 0.99335,
+      "recall_fake": 0.98425,
+      "f1_fake": 0.98878,
+      "f1_macro": 0.98981,
+      "roc_auc": 0.99927,
+      "pr_auc": 0.99914,
+      "log_loss": 0.03944,
+      "brier_score": 0.00858,
+      "cv_f1_mean": 0.98961,
+      "cv_f1_std": 0.00194,
+      "train_time_sec": 30.839,
+      "infer_ms_per_1k": 750.62,
+      "tn": 4216,
+      "fp": 23,
+      "fn": 55,
+      "tp": 3437,
+      "best_params": {
+        "C": 10.0,
+        "penalty": "l2"
+      }
+    },
+    {
+      "regime": "debiased",
+      "model": "Multinomial Naive Bayes",
+      "accuracy": 0.95757,
+      "precision_fake": 0.94918,
+      "recall_fake": 0.95733,
+      "f1_fake": 0.95324,
+      "f1_macro": 0.95721,
+      "roc_auc": 0.99144,
+      "pr_auc": 0.99016,
+      "log_loss": 0.13208,
+      "brier_score": 0.03307,
+      "cv_f1_mean": 0.95738,
+      "cv_f1_std": 0.00231,
+      "train_time_sec": 23.074,
+      "infer_ms_per_1k": 689.1,
+      "tn": 4060,
+      "fp": 179,
+      "fn": 149,
+      "tp": 3343,
+      "best_params": {
+        "alpha": 0.01,
+        "fit_prior": true
+      }
+    },
+    {
+      "regime": "debiased",
+      "model": "Linear SVM Calibrated",
+      "accuracy": 0.99211,
+      "precision_fake": 0.99254,
+      "recall_fake": 0.98998,
+      "f1_fake": 0.99125,
+      "f1_macro": 0.99203,
+      "roc_auc": 0.99944,
+      "pr_auc": 0.99934,
+      "log_loss": 0.02457,
+      "brier_score": 0.00618,
+      "cv_f1_mean": 0.99207,
+      "cv_f1_std": 0.00146,
+      "train_time_sec": 37.289,
+      "infer_ms_per_1k": 629.71,
+      "tn": 4213,
+      "fp": 26,
+      "fn": 35,
+      "tp": 3457,
+      "best_params": {
+        "estimator__C": 4.0
+      }
+    }
+  ],
+  "subject_shift_stress_test": [
+    {
+      "model": "Logistic Regression",
+      "train_rows": 26693,
+      "unseen_subject_test_rows": 11960,
+      "accuracy": 0.95903,
+      "f1_macro": 0.93081,
+      "roc_auc": 0.99296
+    },
+    {
+      "model": "Multinomial Naive Bayes",
+      "train_rows": 26693,
+      "unseen_subject_test_rows": 11960,
+      "accuracy": 0.89465,
+      "f1_macro": 0.83611,
+      "roc_auc": 0.95422
+    },
+    {
+      "model": "Linear SVM Calibrated",
+      "train_rows": 26693,
+      "unseen_subject_test_rows": 11960,
+      "accuracy": 0.97207,
+      "f1_macro": 0.95103,
+      "roc_auc": 0.99444
+    }
+  ],
+  "best_debiased_model": {
+    "regime": "debiased",
+    "model": "Linear SVM Calibrated",
+    "accuracy": 0.99211,
+    "precision_fake": 0.99254,
+    "recall_fake": 0.98998,
+    "f1_fake": 0.99125,
+    "f1_macro": 0.99203,
+    "roc_auc": 0.99944,
+    "pr_auc": 0.99934,
+    "log_loss": 0.02457,
+    "brier_score": 0.00618,
+    "cv_f1_mean": 0.99207,
+    "cv_f1_std": 0.00146,
+    "train_time_sec": 37.289,
+    "infer_ms_per_1k": 629.71,
+    "tn": 4213,
+    "fp": 26,
+    "fn": 35,
+    "tp": 3457,
+    "best_params": {
+      "estimator__C": 4.0
+    }
+  },
+  "top_features": {
+    "standard": {
+      "Logistic Regression": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "via",
+            "weight": 21.1942
+          },
+          {
+            "ngram": "video",
+            "weight": 15.2883
+          },
+          {
+            "ngram": "read",
+            "weight": 13.3666
+          },
+          {
+            "ngram": "image",
+            "weight": 11.4249
+          },
+          {
+            "ngram": "president trump",
+            "weight": 9.8162
+          },
+          {
+            "ngram": "featured image",
+            "weight": 9.3111
+          },
+          {
+            "ngram": "featured",
+            "weight": 9.0009
+          },
+          {
+            "ngram": "gop",
+            "weight": 8.8824
+          },
+          {
+            "ngram": "obama",
+            "weight": 8.8712
+          },
+          {
+            "ngram": "breaking",
+            "weight": 8.2395
+          },
+          {
+            "ngram": "watch",
+            "weight": 7.9807
+          },
+          {
+            "ngram": "mr",
+            "weight": 7.3594
+          },
+          {
+            "ngram": "image via",
+            "weight": 7.3053
+          },
+          {
+            "ngram": "america",
+            "weight": 7.2554
+          },
+          {
+            "ngram": "hillary",
+            "weight": 7.1904
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "reuters",
+            "weight": -42.6533
+          },
+          {
+            "ngram": "said",
+            "weight": -19.5867
+          },
+          {
+            "ngram": "washington reuters",
+            "weight": -16.6742
+          },
+          {
+            "ngram": "president donald",
+            "weight": -8.6552
+          },
+          {
+            "ngram": "reuters president",
+            "weight": -8.6193
+          },
+          {
+            "ngram": "washington",
+            "weight": -8.1793
+          },
+          {
+            "ngram": "wednesday",
+            "weight": -7.5931
+          },
+          {
+            "ngram": "tuesday",
+            "weight": -7.0862
+          },
+          {
+            "ngram": "nov",
+            "weight": -6.4313
+          },
+          {
+            "ngram": "thursday",
+            "weight": -6.4099
+          },
+          {
+            "ngram": "said statement",
+            "weight": -5.7909
+          },
+          {
+            "ngram": "york reuters",
+            "weight": -5.6894
+          },
+          {
+            "ngram": "friday",
+            "weight": -5.5542
+          },
+          {
+            "ngram": "president barack",
+            "weight": -5.2748
+          },
+          {
+            "ngram": "representative",
+            "weight": -4.9398
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "image via",
+            "weight": 9.8918
+          },
+          {
+            "ngram": "twitter com",
+            "weight": 9.6963
+          },
+          {
+            "ngram": "pic twitter",
+            "weight": 9.661
+          },
+          {
+            "ngram": "getty image",
+            "weight": 9.569
+          },
+          {
+            "ngram": "http",
+            "weight": 9.5172
+          },
+          {
+            "ngram": "http co",
+            "weight": 9.1458
+          },
+          {
+            "ngram": "featured image",
+            "weight": 8.8709
+          },
+          {
+            "ngram": "screen capture",
+            "weight": 8.8282
+          },
+          {
+            "ngram": "century wire",
+            "weight": 8.4221
+          },
+          {
+            "ngram": "http www",
+            "weight": 8.3151
+          },
+          {
+            "ngram": "via youtube",
+            "weight": 8.2833
+          },
+          {
+            "ngram": "youtube com",
+            "weight": 8.2315
+          },
+          {
+            "ngram": "com watch",
+            "weight": 8.2312
+          },
+          {
+            "ngram": "www youtube",
+            "weight": 8.2303
+          },
+          {
+            "ngram": "via getty",
+            "weight": 8.2089
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "moscow reuters",
+            "weight": -8.2245
+          },
+          {
+            "ngram": "london reuters",
+            "weight": -8.1674
+          },
+          {
+            "ngram": "reuters republican",
+            "weight": -8.119
+          },
+          {
+            "ngram": "york reuters",
+            "weight": -7.959
+          },
+          {
+            "ngram": "berlin reuters",
+            "weight": -7.7667
+          },
+          {
+            "ngram": "reuters senate",
+            "weight": -7.7336
+          },
+          {
+            "ngram": "beijing reuters",
+            "weight": -7.6772
+          },
+          {
+            "ngram": "reuters united",
+            "weight": -7.641
+          },
+          {
+            "ngram": "reuters house",
+            "weight": -7.5906
+          },
+          {
+            "ngram": "brussels reuters",
+            "weight": -7.5348
+          },
+          {
+            "ngram": "rakhine",
+            "weight": -7.5048
+          },
+          {
+            "ngram": "beirut reuters",
+            "weight": -7.4753
+          },
+          {
+            "ngram": "president tayyip",
+            "weight": -7.4355
+          },
+          {
+            "ngram": "puigdemont",
+            "weight": -7.4279
+          },
+          {
+            "ngram": "reuters white",
+            "weight": -7.4274
+          }
+        ]
+      },
+      "Linear SVM (Calibrated)": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "via",
+            "weight": 6.1208
+          },
+          {
+            "ngram": "read",
+            "weight": 3.9253
+          },
+          {
+            "ngram": "video",
+            "weight": 3.8153
+          },
+          {
+            "ngram": "president trump",
+            "weight": 2.7894
+          },
+          {
+            "ngram": "image",
+            "weight": 2.7055
+          },
+          {
+            "ngram": "breaking",
+            "weight": 2.436
+          },
+          {
+            "ngram": "featured image",
+            "weight": 2.3638
+          },
+          {
+            "ngram": "gop",
+            "weight": 2.3223
+          },
+          {
+            "ngram": "obama",
+            "weight": 2.3138
+          },
+          {
+            "ngram": "featured",
+            "weight": 2.2285
+          },
+          {
+            "ngram": "mr",
+            "weight": 2.0662
+          },
+          {
+            "ngram": "watch",
+            "weight": 2.0525
+          },
+          {
+            "ngram": "hillary",
+            "weight": 1.939
+          },
+          {
+            "ngram": "sen",
+            "weight": 1.9017
+          },
+          {
+            "ngram": "america",
+            "weight": 1.804
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "reuters",
+            "weight": -13.4843
+          },
+          {
+            "ngram": "said",
+            "weight": -4.9393
+          },
+          {
+            "ngram": "washington reuters",
+            "weight": -4.6086
+          },
+          {
+            "ngram": "reuters president",
+            "weight": -2.4347
+          },
+          {
+            "ngram": "president donald",
+            "weight": -2.2482
+          },
+          {
+            "ngram": "washington",
+            "weight": -1.8788
+          },
+          {
+            "ngram": "york reuters",
+            "weight": -1.8646
+          },
+          {
+            "ngram": "wednesday",
+            "weight": -1.8536
+          },
+          {
+            "ngram": "tuesday",
+            "weight": -1.7448
+          },
+          {
+            "ngram": "nov",
+            "weight": -1.6802
+          },
+          {
+            "ngram": "factbox",
+            "weight": -1.606
+          },
+          {
+            "ngram": "thursday",
+            "weight": -1.5608
+          },
+          {
+            "ngram": "president barack",
+            "weight": -1.5377
+          },
+          {
+            "ngram": "said statement",
+            "weight": -1.4089
+          },
+          {
+            "ngram": "news conference",
+            "weight": -1.3919
+          }
+        ]
+      }
+    },
+    "debiased": {
+      "Logistic Regression": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "via",
+            "weight": 25.5613
+          },
+          {
+            "ngram": "video",
+            "weight": 19.1346
+          },
+          {
+            "ngram": "read",
+            "weight": 16.1075
+          },
+          {
+            "ngram": "president trump",
+            "weight": 12.0726
+          },
+          {
+            "ngram": "featured image",
+            "weight": 11.9053
+          },
+          {
+            "ngram": "featured",
+            "weight": 11.5861
+          },
+          {
+            "ngram": "gop",
+            "weight": 11.0134
+          },
+          {
+            "ngram": "image",
+            "weight": 10.4891
+          },
+          {
+            "ngram": "breaking",
+            "weight": 9.9018
+          },
+          {
+            "ngram": "obama",
+            "weight": 9.8433
+          },
+          {
+            "ngram": "watch",
+            "weight": 9.6552
+          },
+          {
+            "ngram": "image via",
+            "weight": 9.3636
+          },
+          {
+            "ngram": "mr",
+            "weight": 8.7074
+          },
+          {
+            "ngram": "hillary",
+            "weight": 8.5018
+          },
+          {
+            "ngram": "america",
+            "weight": 8.1025
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "said",
+            "weight": -24.8533
+          },
+          {
+            "ngram": "president donald",
+            "weight": -12.4489
+          },
+          {
+            "ngram": "wednesday",
+            "weight": -10.0937
+          },
+          {
+            "ngram": "tuesday",
+            "weight": -9.4632
+          },
+          {
+            "ngram": "thursday",
+            "weight": -8.7835
+          },
+          {
+            "ngram": "friday",
+            "weight": -7.6849
+          },
+          {
+            "ngram": "nov",
+            "weight": -7.386
+          },
+          {
+            "ngram": "president barack",
+            "weight": -6.9943
+          },
+          {
+            "ngram": "said statement",
+            "weight": -6.9458
+          },
+          {
+            "ngram": "monday",
+            "weight": -6.3283
+          },
+          {
+            "ngram": "representative",
+            "weight": -6.2567
+          },
+          {
+            "ngram": "republican",
+            "weight": -5.5717
+          },
+          {
+            "ngram": "news conference",
+            "weight": -5.4845
+          },
+          {
+            "ngram": "rival",
+            "weight": -5.2448
+          },
+          {
+            "ngram": "minister",
+            "weight": -5.1658
+          }
+        ]
+      },
+      "Multinomial Naive Bayes": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "image via",
+            "weight": 9.8947
+          },
+          {
+            "ngram": "featured image",
+            "weight": 8.8578
+          },
+          {
+            "ngram": "screen capture",
+            "weight": 8.8282
+          },
+          {
+            "ngram": "via youtube",
+            "weight": 8.2804
+          },
+          {
+            "ngram": "video via",
+            "weight": 8.1847
+          },
+          {
+            "ngram": "flickr",
+            "weight": 8.107
+          },
+          {
+            "ngram": "screengrab",
+            "weight": 8.0777
+          },
+          {
+            "ngram": "via screen",
+            "weight": 7.9977
+          },
+          {
+            "ngram": "somodevilla",
+            "weight": 7.9066
+          },
+          {
+            "ngram": "chip somodevilla",
+            "weight": 7.9047
+          },
+          {
+            "ngram": "via screengrab",
+            "weight": 7.8501
+          },
+          {
+            "ngram": "member tv",
+            "weight": 7.7239
+          },
+          {
+            "ngram": "alex wong",
+            "weight": 7.695
+          },
+          {
+            "ngram": "via flickr",
+            "weight": 7.6878
+          },
+          {
+            "ngram": "image screenshot",
+            "weight": 7.6473
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "rakhine",
+            "weight": -7.5069
+          },
+          {
+            "ngram": "president tayyip",
+            "weight": -7.4579
+          },
+          {
+            "ngram": "puigdemont",
+            "weight": -7.4455
+          },
+          {
+            "ngram": "factbox",
+            "weight": -7.3031
+          },
+          {
+            "ngram": "bit ly",
+            "weight": -7.281
+          },
+          {
+            "ngram": "kirkuk",
+            "weight": -7.2375
+          },
+          {
+            "ngram": "rajoy",
+            "weight": -7.2181
+          },
+          {
+            "ngram": "corrects",
+            "weight": -7.182
+          },
+          {
+            "ngram": "rakhine state",
+            "weight": -7.1613
+          },
+          {
+            "ngram": "fdp",
+            "weight": -7.158
+          },
+          {
+            "ngram": "zuma",
+            "weight": -7.1472
+          },
+          {
+            "ngram": "euro zone",
+            "weight": -7.138
+          },
+          {
+            "ngram": "ria news",
+            "weight": -7.0451
+          },
+          {
+            "ngram": "al zor",
+            "weight": -7.0212
+          },
+          {
+            "ngram": "suu",
+            "weight": -7.0179
+          }
+        ]
+      },
+      "Linear SVM (Calibrated)": {
+        "top_fake_ngrams": [
+          {
+            "ngram": "via",
+            "weight": 7.7643
+          },
+          {
+            "ngram": "video",
+            "weight": 5.2289
+          },
+          {
+            "ngram": "read",
+            "weight": 4.9616
+          },
+          {
+            "ngram": "president trump",
+            "weight": 3.5454
+          },
+          {
+            "ngram": "featured image",
+            "weight": 3.3265
+          },
+          {
+            "ngram": "featured",
+            "weight": 3.1709
+          },
+          {
+            "ngram": "gop",
+            "weight": 3.0452
+          },
+          {
+            "ngram": "breaking",
+            "weight": 3.0056
+          },
+          {
+            "ngram": "obama",
+            "weight": 2.7283
+          },
+          {
+            "ngram": "image",
+            "weight": 2.694
+          },
+          {
+            "ngram": "watch",
+            "weight": 2.6615
+          },
+          {
+            "ngram": "mr",
+            "weight": 2.5528
+          },
+          {
+            "ngram": "sen",
+            "weight": 2.4799
+          },
+          {
+            "ngram": "image via",
+            "weight": 2.4183
+          },
+          {
+            "ngram": "hillary",
+            "weight": 2.4159
+          }
+        ],
+        "top_real_ngrams": [
+          {
+            "ngram": "said",
+            "weight": -6.8001
+          },
+          {
+            "ngram": "president donald",
+            "weight": -3.556
+          },
+          {
+            "ngram": "wednesday",
+            "weight": -2.8051
+          },
+          {
+            "ngram": "tuesday",
+            "weight": -2.6544
+          },
+          {
+            "ngram": "thursday",
+            "weight": -2.4722
+          },
+          {
+            "ngram": "president barack",
+            "weight": -2.1472
+          },
+          {
+            "ngram": "friday",
+            "weight": -2.0791
+          },
+          {
+            "ngram": "nov",
+            "weight": -2.0292
+          },
+          {
+            "ngram": "said statement",
+            "weight": -1.8307
+          },
+          {
+            "ngram": "factbox",
+            "weight": -1.6938
+          },
+          {
+            "ngram": "representative",
+            "weight": -1.6886
+          },
+          {
+            "ngram": "news conference",
+            "weight": -1.6779
+          },
+          {
+            "ngram": "monday",
+            "weight": -1.6424
+          },
+          {
+            "ngram": "newspaper",
+            "weight": -1.6051
+          },
+          {
+            "ngram": "republican",
+            "weight": -1.5405
+          }
+        ]
+      }
+    }
+  },
+  "error_analysis": {
+    "false_positives": [
+      {
+        "true_label": "Real",
+        "pred_label": "Fake",
+        "fake_prob": 1.0,
+        "snippet": "Text: Mitt Romney speech slamming Donald Trump (Reuters) - The following is the full text of the speech delivered on Thursday by former Massachusetts Governor and 2012 Republican nominee for U.S. president Mitt Romney to the Institute of Po"
+      },
+      {
+        "true_label": "Real",
+        "pred_label": "Fake",
+        "fake_prob": 0.987,
+        "snippet": "Pictures of the Year: A picture and its story (Reuters) - Reuters photographers witnessed the biggest stories of 2017   from Donald Trump s first year as U.S. president to the flight of Rohingya refugees from Myanmar, from Venezuela s crisi"
+      },
+      {
+        "true_label": "Real",
+        "pred_label": "Fake",
+        "fake_prob": 0.9823,
+        "snippet": "Trump's 'obsession' with anchorwoman Kelly is 'deplorable': Fox WASHINGTON (Reuters) - Fox News on Friday issued a harsh condemnation to Donald Trump in defense of one of the network\u2019s most popular reporters, calling the Republican front-ru"
+      },
+      {
+        "true_label": "Real",
+        "pred_label": "Fake",
+        "fake_prob": 0.9781,
+        "snippet": "Highlights of Reuters interview with Trump WASHINGTON (Reuters) - Here are highlights of the Reuters Oval Office interview with U.S. President Donald Trump on Wednesday. ON WHETHER HE WAS AWARE HIS SON DONALD TRUMP JR. WAS MEETING WITH A RU"
+      },
+      {
+        "true_label": "Real",
+        "pred_label": "Fake",
+        "fake_prob": 0.9653,
+        "snippet": "Text: Ex-FBI Director Comey's prepared testimony to Senate panel (Reuters) - Following is the full text of former FBI Director James Comey\u2019s testimony as prepared for delivery to the U.S. Senate Intelligence Committee. Comey is scheduled to"
+      }
+    ],
+    "false_negatives": [
+      {
+        "true_label": "Fake",
+        "pred_label": "Real",
+        "fake_prob": 0.0004,
+        "snippet": "BREAKING: Republican Majority House Caves To Obama\u2026Narrowly Passes TPA Bill Just when you thought the 2014 election results would provide America with some checks and balances U.S. lawmakers narrowly approved legislation key to securing a h"
+      },
+      {
+        "true_label": "Fake",
+        "pred_label": "Real",
+        "fake_prob": 0.0082,
+        "snippet": "HOW OBAMA\u2019S BROKEN U.S. Deportation Process and Canada\u2019s Open-Door Immigration Policy Are Responsible For Horrifying Act of Terror By Somali Immigrant U.S. Immigration and Customs Enforcement said Tuesday that a Somali refugee charged with "
+      },
+      {
+        "true_label": "Fake",
+        "pred_label": "Real",
+        "fake_prob": 0.0216,
+        "snippet": "BREAKING: U.S. SUPREME COURT JUSTICE ANTONIN SCALIA Found Dead In TX Antonin Scalia was one of our most reliable, conservative US Supreme Court Justices. Pray for our nation Conservative U.S. Supreme Court Justice Antonin Scalia has died, s"
+      },
+      {
+        "true_label": "Fake",
+        "pred_label": "Real",
+        "fake_prob": 0.0223,
+        "snippet": "RUSSIA HITS OBAMA\u2026HARD: \u201cWe are reaching a really terrifying conclusion for the whole world: That the White House is defending Islamic State. U.S.-led coalition air strikes killed dozens of Syrian soldiers on Saturday, endangering a U.S.-Ru"
+      },
+      {
+        "true_label": "Fake",
+        "pred_label": "Real",
+        "fake_prob": 0.0383,
+        "snippet": "OBAMA USES LABOR DAY TO HARM PRIVATE SECTOR WITH NEW EXECUTIVE ORDER Giving Government An Unfair Advantage With Workers Barack Obama, champion of the taxpayer funded government employee. Destroyer of the private sector President Barack Obam"
+      }
+    ]
+  },
+  "generated_figures": [
+    "C:\\Users\\kotas\\Desktop\\Spam-news-dectection\\reports\\figures\\model_comparison_metrics.png",
+    "C:\\Users\\kotas\\Desktop\\Spam-news-dectection\\reports\\figures\\roc_and_pr_curves.png",
+    "C:\\Users\\kotas\\Desktop\\Spam-news-dectection\\reports\\figures\\confusion_matrices.png",
+    "C:\\Users\\kotas\\Desktop\\Spam-news-dectection\\reports\\figures\\calibration_and_latency.png",
+    "C:\\Users\\kotas\\Desktop\\Spam-news-dectection\\reports\\figures\\top_features_explainability.png"
+  ]
+}

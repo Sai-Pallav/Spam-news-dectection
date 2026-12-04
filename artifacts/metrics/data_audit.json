@@ -1,0 +1,15 @@
+{
+  "raw_true_rows": 21417,
+  "raw_fake_rows": 23481,
+  "raw_total_rows": 44898,
+  "empty_or_whitespace_removed": 631,
+  "exact_duplicates_removed": 5614,
+  "cross_label_conflicts_removed": 0,
+  "final_clean_rows": 38653,
+  "final_real_rows": 21194,
+  "final_fake_rows": 17459,
+  "reuters_tag_rate_real": 0.9921,
+  "reuters_tag_rate_fake": 0.0004,
+  "avg_word_count_real": 394.86,
+  "avg_word_count_fake": 439.52
+}
